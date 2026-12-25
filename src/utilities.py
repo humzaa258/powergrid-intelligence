@@ -1,8 +1,25 @@
 """Small helpers shared by every module."""
+import lzma
+import os
+import shutil
 import unicodedata
 
 import numpy as np
 import pandas as pd
+
+
+def ensure_dataset(path):
+    """Unpack `<name>.csv.xz` to the original CSV if only the packed copy exists.
+
+    The small submission ZIP carries the packed copy. The result is byte-identical.
+    """
+    packed = path.with_name(path.name + ".xz")
+    if not path.exists() and packed.exists():
+        temporary = path.with_name(path.name + ".part")
+        with lzma.open(packed, "rb") as source, open(temporary, "wb") as target:
+            shutil.copyfileobj(source, target)
+        os.replace(temporary, path)
+    return path
 
 
 def normalise_text(value) -> str:

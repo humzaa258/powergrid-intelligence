@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 import config as cfg
-from src.utilities import normalise_text
+from src.utilities import ensure_dataset, normalise_text
 
 
 def standardise_schema(raw: pd.DataFrame) -> pd.DataFrame:
@@ -126,7 +126,7 @@ def add_search_keys(df: pd.DataFrame) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    data, steps = clean_dataset(pd.read_csv(cfg.RAW_PATH, low_memory=False))
+    data, steps = clean_dataset(pd.read_csv(ensure_dataset(cfg.RAW_PATH), low_memory=False))
     data.to_csv(cfg.PROCESSED_PATH, index=False, encoding="utf-8")
     print(steps.to_string(index=False))
     print(f"\nSaved {len(data):,} rows x {data.shape[1]} columns to {cfg.PROCESSED_PATH}")

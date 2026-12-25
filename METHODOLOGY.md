@@ -48,4 +48,4 @@ Renewable share = renewable capacity ÷ all capacity, including unclassified (0.
 Only plants with a known year are used, and coverage is shown beside the charts. Narrowing the year filter removes unknown-year plants; a checkbox brings them back.
 
 ## 6. Testing
-`python -m pytest -q` runs 63 checks: cleaning, every filter, analytics, all charts on full, tiny, empty and year-less data, every page under four selections, filter reset, and a dataset with different columns.
+`python -m pytest -q` runs 64 checks: cleaning, every filter, analytics, all charts on full, tiny, empty and year-less data, every page under four selections, filter reset, and a dataset with different columns.

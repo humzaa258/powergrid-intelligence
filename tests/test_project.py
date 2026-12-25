@@ -37,6 +37,13 @@ def test_dataset_meets_requirements(raw):
     assert len(raw) >= 1000 and raw.shape[1] >= 10
 
 
+def test_packed_dataset_unpacks_identically(tmp_path):
+    import lzma
+    from src.utilities import ensure_dataset
+    (tmp_path / "sample.csv.xz").write_bytes(lzma.compress(b"a,b\r\n1,2\r\n"))
+    assert ensure_dataset(tmp_path / "sample.csv").read_bytes() == b"a,b\r\n1,2\r\n"
+
+
 def test_cleaning_keeps_totals(raw, df):
     assert len(df) == len(raw)
     assert df["capacity_mw"].sum() == pytest.approx(raw["capacity_mw"].sum())
@@ -44,6 +51,8 @@ def test_cleaning_keeps_totals(raw, df):
 
 
 def test_processed_file_matches_pipeline(df):
+    if not cfg.PROCESSED_PATH.exists():
+        pytest.skip("Run python -m src.data_cleaning to create it")
     saved = pd.read_csv(cfg.PROCESSED_PATH, low_memory=False)
     assert len(saved) == len(df)
     assert saved["capacity_mw"].sum() == pytest.approx(df["capacity_mw"].sum())

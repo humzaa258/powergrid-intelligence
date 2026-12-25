@@ -4,7 +4,7 @@ import streamlit as st
 import config as cfg
 import filters
 from src.data_loader import load_data
-from src.utilities import format_mw
+from src.utilities import ensure_dataset, format_mw
 from views import pages
 from views.common import CSS
 
@@ -12,6 +12,7 @@ st.set_page_config(page_title="PowerGrid Intelligence", page_icon="⚡", layout=
 st.markdown(CSS, unsafe_allow_html=True)
 
 try:
+    ensure_dataset(cfg.RAW_PATH)
     if not cfg.RAW_PATH.exists():
         raise FileNotFoundError(f"Dataset not found: data/{cfg.DATASET_FILE}")
     data, cleaning_log = load_data(str(cfg.RAW_PATH), cfg.RAW_PATH.stat().st_mtime)

@@ -65,7 +65,7 @@ All ten required charts use Matplotlib and Seaborn. Plotly is used only for the 
 One function, `apply_filters`, filters the data. Every page receives its result, so all charts and KPI cards change together. When nothing matches, the app explains this instead of failing.
 
 ## 7. Testing
-The automated suite has 63 checks. The dashboard was also run in a real browser to test search, both sliders, page changes, CSV export, an empty result and reset. Testing was done on Linux.
+The automated suite has 64 checks. The dashboard was also run in a real browser to test search, both sliders, page changes, CSV export, an empty result and reset. Testing was done on Linux.
 
 ## 8. Limitations
 - The data is a snapshot from June 2021 and is no longer maintained.

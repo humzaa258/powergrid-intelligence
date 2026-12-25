@@ -6,9 +6,11 @@ import streamlit as st
 
 import config as cfg
 from src.data_cleaning import add_search_keys, clean_dataset
+from src.utilities import ensure_dataset
 
 
 def read_raw(path=cfg.RAW_PATH) -> pd.DataFrame:
+    ensure_dataset(path)
     if not path.exists():
         raise FileNotFoundError(f"Dataset not found: {path}. Put the original CSV in data/.")
     return pd.read_csv(path, low_memory=False)
