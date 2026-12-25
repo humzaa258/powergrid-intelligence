@@ -11,4 +11,7 @@ gatherUsageStats = false
 
 [server]
 showEmailPrompt = false
-address = "localhost"
+
+[client]
+# Hides the Deploy button and developer menu; deploy from share.streamlit.io instead
+toolbarMode = "viewer"

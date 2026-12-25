@@ -6,5 +6,5 @@ if not exist .venv (
   .venv\Scripts\python -m pip install --upgrade pip
 )
 .venv\Scripts\python -m pip install -q -r requirements.txt
-.venv\Scripts\python -m streamlit run app.py
+.venv\Scripts\python -m streamlit run app.py --server.address localhost
 pause
