@@ -4,6 +4,12 @@
 
 An exploratory data analysis and interactive Streamlit dashboard covering 34,936 power plants in 167 countries.
 
+**Live dashboard:** https://powergrid-intelligence-tobibtt9r6xxsgpckjpkys.streamlit.app/
+
+**Source code:** https://github.com/humzaa258/powergrid-intelligence
+
+If the live app is asleep, press the button on the page to wake it and wait a moment.
+
 ![Executive overview](assets/dashboard_assets/01_executive_overview.png)
 
 ## Objectives
