@@ -1,0 +1,4 @@
+# Keep the original dataset byte-for-byte and Windows line endings in .bat
+*.csv -text
+*.bat -text
+*.ipynb linguist-documentation
